@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Milliy Kurash — узбекская национальная борьба</title>
+<meta name="claude:search" content="Сайт об узбекской национальной борьбе кураш (Milliy Kurash): история, правила, оценки и штрафы, форма, весовые категории и термины судьи. Есть экран загрузки, значки и интерактивное табло.">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;--bg:#fff;--fg:#10213f;--soft:#eef2f8;--blue:#0b3a8f;--green:#0c7048;--red:#c8102e;--gold:#e8b23a;--link:#0b3a8f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1426;--fg:#eef2fa;--soft:#16213a;--link:#9dbbff}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1426;--fg:#eef2fa;--soft:#16213a;--link:#9dbbff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(60px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 "Golos Text",system-ui,sans-serif}
+h1,h2,h3,.num{font-family:Oswald,Impact,sans-serif;line-height:1.15}
+svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#load{position:fixed;inset:0;z-index:20;background:var(--blue);color:#fff;display:grid;place-content:center;justify-items:center;gap:16px;transition:opacity .5s,visibility .5s}
+#load.done{opacity:0;visibility:hidden}
+#load h2{font-size:2rem}
+.belt{width:260px;height:110px;fill:#c8102e;stroke:#fff;stroke-width:2;animation:tie 1.5s ease-out both}
+@keyframes tie{from{clip-path:inset(0 50%)}to{clip-path:inset(0)}}
+#reg select{width:100%;padding:12px;margin:8px 0;font:inherit;color:var(--fg);background:var(--soft);border:1px solid var(--link);border-radius:4px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:3px solid var(--red);display:flex;gap:20px;padding:12px 5vw;overflow-x:auto}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav a{color:var(--link);text-decoration:none;font-weight:600;white-space:nowrap}
+header{background:linear-gradient(105deg,var(--green) 50%,var(--blue) 50%);color:#fff;text-align:center;padding:72px 5vw}
+header h1{font-size:clamp(3rem,13vw,7rem);font-weight:700}
+header p{max-width:34rem;margin:12px auto 24px}
+.btn{display:inline-block;background:var(--gold);color:#10213f;padding:12px 24px;border:0;border-radius:4px;font:600 1rem "Golos Text",sans-serif;text-decoration:none;cursor:pointer}
+section{max-width:920px;margin:auto;padding:48px 20px 0}
+h2{font-size:2rem;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.item{display:flex;gap:14px;background:var(--soft);padding:18px;border-radius:6px}
+.item svg{color:var(--link)}
+h3{font-size:1.25rem}
+ol{list-style:none;padding:0;border-left:4px solid var(--red)}
+ol li{padding:0 0 18px 18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{border:2px solid var(--link);padding:6px 14px;border-radius:4px;font-weight:600}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:4px;text-align:center;color:#fff}
+.side{background:var(--green);padding:16px 8px}
+.side+.side{background:var(--blue)}
+.num{font-size:1.5rem;min-height:3.6rem}
+.side button{margin:3px;padding:8px 12px}
+#msg{text-align:center;font-weight:600;min-height:1.6em;margin:10px}
+footer{margin-top:56px;padding:28px 20px;text-align:center;background:var(--soft)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.belt{animation-duration:.1s}}
+textarea,input{width:100%;padding:12px;margin:8px 0;font:inherit;color:var(--fg);background:var(--soft);border:1px solid var(--link);border-radius:4px}
+#ans{white-space:pre-wrap;margin-top:14px}
+#log{padding-left:20px}
+.lg{border:2px solid var(--link);background:none;color:var(--link);border-radius:20px;padding:0 12px;font:600 .9rem "Golos Text",sans-serif;cursor:pointer;white-space:nowrap}
+.lg[aria-pressed=true]{background:var(--link);color:var(--bg)}
+header{background-size:200% 100%}
+header h1,header p,header .btn{animation:up .8s 1.6s both}
+header p{animation-delay:1.8s}header .btn{animation-delay:2s}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.rv{opacity:0;transform:translateY(28px)}
+section{transition:opacity .7s,transform .7s}
+.item,.btn{transition:transform .25s,box-shadow .25s}
+.item:hover,.btn:hover{transform:translateY(-4px);box-shadow:0 8px 20px #0002}
+@media(prefers-reduced-motion:reduce){header h1,header p,header .btn{animation:none}section,.item,.btn{transition:none}}
+nav{top:calc(env(safe-area-inset-top,0px) + 8px);margin:8px auto 0;width:min(1060px,calc(100% - 16px));align-items:center;gap:4px;padding:6px;border-radius:999px;border:1px solid #ffffff66;background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 1px 1px #ffffffaa,inset 0 -1px 2px #ffffff33,0 10px 30px #0003;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{color:var(--fg);padding:7px 14px;border-radius:999px;font-size:.92rem;transition:background .3s,box-shadow .3s,transform .2s}
+nav a:hover,nav a.on{background:color-mix(in srgb,var(--bg) 75%,transparent);box-shadow:inset 0 1px 1px #fff9,0 2px 10px #0002}
+nav a:active{transform:scale(.94)}
+.lg{flex:none;padding:6px 12px;border-width:1px}
+body::before{display:none}
+header{margin-top:-64px;padding-top:136px}
+nav{overflow:visible;justify-content:flex-start}
+#burger{margin-left:auto;border:0;border-radius:999px;background:color-mix(in srgb,var(--bg) 75%,transparent);color:var(--fg);padding:4px 10px;cursor:pointer;box-shadow:0 2px 10px #0002}
+#burger svg{display:block}
+#menu{position:fixed;z-index:15;right:8px;top:calc(env(safe-area-inset-top,0px) + 8px);bottom:calc(env(safe-area-inset-bottom,0px) + 8px);width:min(280px,80vw);display:flex;flex-direction:column;gap:4px;padding:16px;overflow-y:auto;border-radius:28px;border:1px solid #ffffff66;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1px 1px #fff9,0 12px 40px #0005;transform:translateX(110%);visibility:hidden;transition:transform .35s,visibility .35s}
+#menu.open{transform:none;visibility:visible}
+#menu a{color:var(--fg);text-decoration:none;font-weight:600;padding:12px 16px;border-radius:999px}
+#menu a.on,#menu a:hover{background:var(--link);color:var(--bg)}
+#close{align-self:flex-end;border:0;background:none;color:var(--fg);font-size:2rem;line-height:1;cursor:pointer}
+#shade{position:fixed;inset:0;z-index:14;background:#0006;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+#shade.open{opacity:1;visibility:visible}
+@media(prefers-reduced-motion:reduce){#menu,#shade{transition:none}}
+</style>
+</head>
+<body>
+<svg style="display:none">
+<symbol id="w" viewBox="0 0 24 24"><circle cx="7" cy="4" r="2"/><circle cx="17" cy="4" r="2"/><path d="M7 8l5 3 5-3M7 8l-1 7-3 6M6 15l5 6M17 8l1 7 3 6M18 15l-5 6"/></symbol>
+<symbol id="c" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 01-10 0zM7 6H4c0 3 1 4 3 4M17 6h3c0 3-1 4-3 4M12 14v5M8 20h8"/></symbol>
+<symbol id="u" viewBox="0 0 24 24"><path d="M8 3L3 7l2 5 2-1v10h10V11l2 1 2-5-5-4-4 7zM7 16h10"/></symbol>
+<symbol id="s" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM8.500 12l2.500 2.500 4.500-5"/></symbol>
+</svg>
+
+<div id="load" role="status">
+<svg style="width:72px;height:72px"><use href="#w"/></svg>
+<h2>Milliy Kurash</h2>
+<svg class="belt" viewBox="0 0 240 100" role="img" aria-label="Пояс для кураша"><path d="M4 26H104V48H4zM136 26H236V48H136z"/><path d="M110 44L78 92L98 98L124 50zM130 44L162 92L142 98L116 50z"/><path d="M102 20H138L134 54H106z"/></svg>
+<p>Загрузка…</p>
+</div>
+
+<nav><button class="lg" data-l="uz">Özbekça</button><button class="lg" data-l="ru">Русский</button><a href="#reg">Регистрация</a><a href="#ai">AI-тренер</a><a href="#diary">Дневник</a><a href="#history">История</a><a href="#rules">Правила</a><a href="#score">Оценки</a><a href="#form">Форма и веса</a><a href="#words">Термины</a></nav>
+
+<header>
+<h1>MILLIY KURASH</h1>
+<p>Узбекская национальная борьба: в стойке, честно и с уважением к сопернику.</p>
+<a class="btn" href="#rules">Изучить правила</a>
+</header>
+
+<section id="history"><h2>История</h2>
+<ol>
+<li><h3>Древность</h3>Кураш известен в Центральной Азии тысячи лет. Его веками проводили на свадьбах (тўй) и праздниках.</li>
+<li><h3>1990-е</h3>Комил Юсупов разработал современные международные правила.</li>
+<li><h3>1998</h3>В Ташкенте основана Международная ассоциация кураша (IKA).</li>
+<li><h3>1999</h3>В Ташкенте прошёл первый чемпионат мира.</li>
+<li><h3>2018</h3>Кураш вошёл в программу Азиатских игр в Джакарте.</li>
+</ol></section>
+
+<section id="rules"><h2>Правила</h2>
+<div class="grid">
+<div class="item"><svg><use href="#w"/></svg><div><h3>Только стойка</h3>Борьбы лёжа нет: после падения схватку останавливают.</div></div>
+<div class="item"><svg><use href="#s"/></svg><div><h3>Безопасность</h3>Запрещены болевые и удушающие приёмы, удары.</div></div>
+<div class="item"><svg><use href="#u"/></svg><div><h3>Захваты</h3>Нельзя хватать ниже пояса. Подсечки и броски ногами разрешены.</div></div>
+<div class="item"><svg><use href="#c"/></svg><div><h3>Победа</h3>Чистый бросок «халол» заканчивает схватку сразу.</div></div>
+</div></section>
+
+<section id="score"><h2>Оценки и штрафы</h2>
+<div class="grid">
+<div class="item"><div><h3>Ҳалол</h3>Бросок на спину: чистая победа.</div></div>
+<div class="item"><div><h3>Ёнбош</h3>Бросок на бок. Два ёнбош равны халол.</div></div>
+<div class="item"><div><h3>Чала</h3>Неполный бросок, малая оценка.</div></div>
+<div class="item"><div><h3>Танбеҳ, дакки, ғирром</h3>Штрафы по нарастающей: замечание, серьёзное предупреждение, дисквалификация.</div></div>
+</div>
+<h3 style="margin:24px 0 10px">Учебное табло</h3>
+<div class="board">
+<div class="side" data-n="Яшил (зелёный)"><h3>Яшил</h3><div class="num" aria-live="polite">—</div></div>
+<div class="side" data-n="Кўк (синий)"><h3>Кўк</h3><div class="num" aria-live="polite">—</div></div>
+</div>
+<p id="msg" aria-live="polite"></p>
+<p style="text-align:center"><button class="btn" id="reset">Новая схватка</button></p>
+</section>
+
+<section id="form"><h2>Форма и веса</h2>
+<div class="item" style="margin-bottom:16px"><svg><use href="#u"/></svg><div>Яхтак (куртка) зелёного или синего цвета, белые штаны и пояс. Борцы выступают босиком на ковре (гилам).</div></div>
+<p>Мужские категории, кг:</p>
+<div class="tags"><span>−60</span><span>−66</span><span>−73</span><span>−81</span><span>−90</span><span>−100</span><span>+100</span></div></section>
+
+<section id="words"><h2>Термины судьи</h2>
+<div class="grid">
+<div class="item"><div><h3>Таъзим</h3>Поклон</div></div>
+<div class="item"><div><h3>Кураш</h3>Начать борьбу</div></div>
+<div class="item"><div><h3>Тўхта</h3>Стоп</div></div>
+<div class="item"><div><h3>Гилам</h3>Ковёр для борьбы</div></div>
+</div></section>
+
+<section id="reg"><h2>Регистрация борца</h2>
+<p id="hello" aria-live="polite"></p>
+<input id="rn" placeholder="Имя и фамилия" aria-label="Имя и фамилия" autocomplete="name">
+<input id="rc" placeholder="Город" aria-label="Город">
+<select id="rw" aria-label="Весовая категория"><option>−60 кг</option><option>−66 кг</option><option>−73 кг</option><option>−81 кг</option><option>−90 кг</option><option>−100 кг</option><option>+100 кг</option></select>
+<button class="btn" id="rs">Зарегистрироваться</button>
+<button class="btn" id="rx">Удалить профиль</button></section>
+
+<section id="ai"><h2>AI-тренер</h2>
+<p>Спросите о технике или прикрепите фото своей стойки. Тренер может ошибаться, приёмы отрабатывайте с настоящим наставником.</p>
+<div id="aibox" hidden>
+<textarea id="q" rows="3" placeholder="Например: как защищаться от подсечки?" aria-label="Вопрос тренеру"></textarea>
+<p id="pw" hidden><label>Фото стойки: <input type="file" id="ph" accept="image/*"></label></p>
+<button class="btn" id="ask">Спросить тренера</button>
+<div id="ans" aria-live="polite"></div></div>
+<p id="noai">AI-тренер здесь сейчас недоступен.</p></section>
+
+<section id="diary"><h2>Дневник тренировок</h2>
+<input id="tech" placeholder="Что отрабатывали" aria-label="Что отрабатывали">
+<input id="min" type="number" min="1" placeholder="Минуты" aria-label="Минуты">
+<button class="btn" id="add">Записать тренировку</button>
+<p id="total"></p><ul id="log"></ul></section>
+
+<footer><svg><use href="#w"/></svg><p>Milliy Kurash. Ҳалоллик — куч!</p></footer>
+
+<script>
+let lang='uz';try{lang=localStorage.getItem('kurashLang')||'uz'}catch(e){}
+function L(r,u){return lang==='ru'?r:u}
+setTimeout(()=>document.getElementById('load').classList.add('done'),1800);
+const sides=[...document.querySelectorAll('.side')],msg=document.getElementById('msg');
+let over=false,y=[0,0],c=[0,0];
+function show(){sides.forEach((s,i)=>s.querySelector('.num').textContent=L(`Ёнбош ${y[i]}, чала ${c[i]}`,`Yonboş ${y[i]}, çala ${c[i]}`))}
+sides.forEach((s,i)=>['Ҳалол','Ёнбош','Чала'].forEach(t=>{
+const b=document.createElement('button');b.className='btn';b.textContent=t;s.append(b);
+b.onclick=()=>{if(over)return;if(t==='Ёнбош')y[i]++;if(t==='Чала')c[i]++;show();
+if(t==='Ҳалол'||y[i]>=2){over=true;msg.textContent=L('Ҳалол! Победил ','Halol! Ğolib: ')+L(s.dataset.n,i?'Kök':'Yaşil')}}}));
+document.getElementById('reset').onclick=()=>{over=false;y=[0,0];c=[0,0];msg.textContent='';show()};
+show();
+const $=id=>document.getElementById(id);
+let items=[];try{items=JSON.parse(localStorage.getItem('kurashLog'))||[]}catch(e){}
+function draw(){$('log').replaceChildren(...items.map(x=>{const l=document.createElement('li');l.textContent=`${x.d}: ${x.t}, ${x.m} ${L('мин','daq')}`;return l}));
+$('total').textContent=items.length?L(`Тренировок: ${items.length}, минут: ${items.reduce((a,x)=>a+x.m,0)}`,`Maşğulotlar: ${items.length}, daqiqa: ${items.reduce((a,x)=>a+x.m,0)}`):L('Записей пока нет. Добавьте первую тренировку.','Hali yozuv yöq. Birinçi maşğulotni qöşing.')}
+$('add').onclick=()=>{const t=$('tech').value.trim(),m=+$('min').value;if(!t||!(m>0))return;items.unshift({d:new Date().toLocaleDateString('ru'),t,m});try{localStorage.setItem('kurashLog',JSON.stringify(items))}catch(e){}$('tech').value=$('min').value='';draw()};
+draw();
+(async()=>{const sample=window.claude?await window.claude.use('sample'):null;if(!sample)return;
+$('aibox').hidden=false;$('noai').hidden=true;
+try{$('pw').hidden=!(await sample.limits()).images}catch(e){}
+$('ask').onclick=async()=>{const q=$('q').value.trim(),f=$('ph').files[0];if(!q&&!f)return;
+$('ask').disabled=true;$('ans').textContent=L('Тренер думает…','Murabbiy öylamoqda…');
+const opts={cache:false,onText:({text})=>$('ans').textContent=text};if(f)opts.images=[f];
+try{await sample('Ты тренер по узбекскому курашу (только стойка, без захватов ниже пояса, без болевых и удушающих). Отвечай кратко и по делу, на языке вопроса. Не выдумывай; при травме советуй врача. Если есть фото, оцени стойку и захват и честно скажи, чего по одному кадру не видно. '+(lang==='uz'?'Javobni özbek tilida, yangi lotin alifbosida (ö, ğ, ş, ç) yoz. ':'')+'Вопрос: '+(q||'Оцени мою стойку'),opts)}
+catch(e){$('ans').textContent=L('Не получилось получить ответ. Попробуйте чуть позже.','Javob olib bölmadi. Birozdan söng urinib köring.')}
+$('ask').disabled=false}})();
+function who(p){$('hello').textContent=p?L('Вы зарегистрированы: ','Siz röyxatdan ötdingiz: ')+`${p.n}${p.c?', '+p.c:''}, ${p.w}.`:L('Заполните анкету, чтобы создать профиль на этом устройстве.','Şu qurilmada profil yaratiş uçun anketani töldiring.');$('rx').hidden=!p}
+let prof=null;try{prof=JSON.parse(localStorage.getItem('kurashUser'))}catch(e){}
+who(prof);
+$('rs').onclick=()=>{const n=$('rn').value.trim();if(!n){$('hello').textContent=L('Введите имя и фамилию.','Ism va familiyangizni kiriting.');return}const p={n,c:$('rc').value.trim(),w:$('rw').value};prof=p;try{localStorage.setItem('kurashUser',JSON.stringify(p))}catch(e){}who(p)};
+$('rx').onclick=()=>{try{localStorage.removeItem('kurashUser')}catch(e){}prof=null;$('rn').value=$('rc').value='';who(null)};
+prof=null;try{prof=JSON.parse(localStorage.getItem('kurashUser'))}catch(e){}
+const D={"История": "Tarix", "Правила": "Qoidalar", "Оценки": "Baholar", "Форма и веса": "Kiyim va vaznlar", "Термины": "Atamalar", "Регистрация": "Röyxatdan ötiş", "AI-тренер": "AI-murabbiy", "Дневник": "Kundalik", "Загрузка…": "Yuklanmoqda…", "Milliy Kurash": "Milliy Kuraş", "MILLIY KURASH": "MILLIY KURAŞ", "Узбекская национальная борьба: в стойке, честно и с уважением к сопернику.": "Özbek milliy kuraşi: tik turib, halol va raqibga hurmat bilan.", "Изучить правила": "Qoidalarni örganiş", "Древность": "Qadim zamonlar", "Кураш известен в Центральной Азии тысячи лет. Его веками проводили на свадьбах (тўй) и праздниках.": "Kuraş Markaziy Osiyoda ming yillardan beri ma’lum. U asrlar davomida töy va bayramlarda ötkazilgan.", "1990-е": "1990-yillar", "Комил Юсупов разработал современные международные правила.": "Komil Yusupov zamonaviy xalqaro qoidalarni işlab çiqdi.", "В Ташкенте основана Международная ассоциация кураша (IKA).": "Toşkentda Xalqaro kuraş assotsiatsiyasi (IKA) tuzildi.", "В Ташкенте прошёл первый чемпионат мира.": "Toşkentda birinçi jahon çempionati bölib ötdi.", "Кураш вошёл в программу Азиатских игр в Джакарте.": "Kuraş Jakartadagi Osiyo öyinlari dasturiga kiritildi.", "Только стойка": "Faqat tik turib", "Борьбы лёжа нет: после падения схватку останавливают.": "Yotib kuraşiş yöq: yiqilgandan söng bellaşuv töxtatiladi.", "Безопасность": "Xavfsizlik", "Запрещены болевые и удушающие приёмы, удары.": "Oğritiş, böğiş usullari va zarbalar taqiqlanadi.", "Захваты": "Uşlaşlar", "Нельзя хватать ниже пояса. Подсечки и броски ногами разрешены.": "Belboğdan pastdan uşlaş mumkin emas. Oyoq bilan çaliş va uloqtirişga ruxsat.", "Победа": "Ğalaba", "Чистый бросок «халол» заканчивает схватку сразу.": "«Halol» bahosi bellaşuvni darhol yakunlaydi.", "Оценки и штрафы": "Baholar va jazolar", "Ҳалол": "Halol", "Ёнбош": "Yonboş", "Чала": "Çala", "Бросок на спину: чистая победа.": "Orqaga tuşiriş: sof ğalaba.", "Бросок на бок. Два ёнбош равны халол.": "Yonga tuşiriş. Ikki yonboş bir halolga teng.", "Неполный бросок, малая оценка.": "Töliq bölmagan usul, kiçik baho.", "Танбеҳ, дакки, ғирром": "Tanbeh, dakki, ğirrom", "Штрафы по нарастающей: замечание, серьёзное предупреждение, дисквалификация.": "Jazolar ortib boradi: tanbeh, jiddiy ogohlantiriş, çetlatiş.", "Учебное табло": "Öquv tablosi", "Яшил": "Yaşil", "Кўк": "Kök", "Новая схватка": "Yangi bellaşuv", "Яхтак (куртка) зелёного или синего цвета, белые штаны и пояс. Борцы выступают босиком на ковре (гилам).": "Yaşil yoki kök yaxtak, oq işton va belboğ. Kuraşçilar gilamda yalangoyoq tuşadi.", "Мужские категории, кг:": "Erkaklar vazn toifalari, kg:", "Термины судьи": "Hakam atamalari", "Таъзим": "Ta’zim", "Поклон": "Egilib salom beriş", "Кураш": "Kuraş", "Начать борьбу": "Kuraşni boşlaş", "Тўхта": "Töxta", "Стоп": "Töxtatiş", "Гилам": "Gilam", "Ковёр для борьбы": "Kuraş gilami", "Milliy Kurash. Ҳалоллик — куч!": "Milliy Kuraş. Halollik — kuç!", "Регистрация борца": "Kuraşçini röyxatga oliş", "Зарегистрироваться": "Röyxatdan ötiş", "Удалить профиль": "Profilni öçiriş", "Спросите о технике или прикрепите фото своей стойки. Тренер может ошибаться, приёмы отрабатывайте с настоящим наставником.": "Usullar haqida sörang yoki turişingiz suratini yuklang. Murabbiy xato qilişi mumkin, usullarni haqiqiy ustoz bilan maşq qiling.", "Фото стойки:": "Turiş surati:", "Спросить тренера": "Murabbiydan söraş", "AI-тренер здесь сейчас недоступен.": "AI-murabbiy hozir bu yerda mavjud emas.", "Дневник тренировок": "Maşğulotlar kundaligi", "Записать тренировку": "Maşğulotni yoziş", "Имя и фамилия": "Ism va familiya", "Город": "Şahar", "Весовая категория": "Vazn toifasi", "Что отрабатывали": "Nimani maşq qildingiz", "Минуты": "Daqiqa", "Например: как защищаться от подсечки?": "Masalan: çalişdan qanday himoyalanaman?"};
+const tn=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+while(w.nextNode()){const n=w.currentNode,k=n.data.trim();if(D[k]&&!n.parentElement.closest('script,#hello,#total,#log,#msg,#ans'))tn.push([n,k])}
+const at=[...document.querySelectorAll('[placeholder],select[aria-label]')].map(e=>[e,e.placeholder?'placeholder':'aria-label']).map(([e,a])=>[e,a,e.getAttribute(a)]);
+function setLang(l){lang=l;try{localStorage.setItem('kurashLang',l)}catch(e){}
+document.documentElement.lang=l;
+tn.forEach(([n,k])=>n.data=L(k,D[k]));
+at.forEach(([e,a,k])=>{e.setAttribute(a,L(k,D[k]||k));e.setAttribute('aria-label',L(k,D[k]||k))});
+document.querySelectorAll('#rw option').forEach(o=>o.textContent=o.textContent.replace(/кг|kg/,L('кг','kg')));
+document.querySelectorAll('.lg').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+show();draw();who(prof);$('msg').textContent='';$('ans').textContent=''}
+document.querySelectorAll('.lg').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+setLang(lang);
+const el=(t,id)=>{const e=document.createElement(t);e.id=id;return e};
+const menu=el('div','menu'),shade=el('div','shade'),burger=el('button','burger'),close=el('button','close');
+close.textContent='×';close.setAttribute('aria-label','Close');burger.setAttribute('aria-label','Menu');
+burger.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+menu.append(close,...document.querySelectorAll('nav a'));
+document.querySelector('nav').append(burger);document.body.append(shade,menu);
+const toggle=o=>{menu.classList.toggle('open',o);shade.classList.toggle('open',o);burger.setAttribute('aria-expanded',o)};
+burger.onclick=()=>toggle(true);close.onclick=shade.onclick=()=>toggle(false);
+menu.onclick=e=>{if(e.target.closest('a'))toggle(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
+if('IntersectionObserver'in window){const links=[...document.querySelectorAll('#menu a')],spy=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-30% 0px -60% 0px'});document.querySelectorAll('section').forEach(s=>spy.observe(s))}
+if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('rv');o.unobserve(e.target)}}));document.querySelectorAll('section').forEach(s=>{s.classList.add('rv');o.observe(s)})}
+</script>
+</body>
+</html>
